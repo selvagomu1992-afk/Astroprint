@@ -363,7 +363,7 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
   };
 
   return (
-    <div className="studio-root min-h-screen lg:h-screen flex flex-col bg-stone-100 overflow-x-hidden lg:overflow-hidden">
+    <div className="studio-root h-dvh lg:h-screen flex flex-col bg-stone-100 overflow-hidden">
       {/* === TOP HEADER BAR (hidden on print) === */}
       <header className="no-print h-16 bg-white border-b border-stone-200 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-30 shadow-xs">
         {/* Brand + Profile Switcher */}

@@ -125,7 +125,7 @@ export default function TemplateControls({ design, onChange }) {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full min-h-0">
       {/* Sub-tabs */}
       <div className="grid grid-cols-3 gap-1 p-2 border-b border-stone-200 bg-stone-50/80 shrink-0">
         {SUB_TABS.map(({ id, label, icon: Icon }) => {
@@ -148,7 +148,7 @@ export default function TemplateControls({ design, onChange }) {
         })}
       </div>
 
-      <div className="flex-1 overflow-y-auto studio-scroll p-4 space-y-5">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain studio-scroll p-4 pb-8 space-y-5">
         {/* === TEMPLATES TAB === */}
         {subTab === 'templates' && (
           <>
