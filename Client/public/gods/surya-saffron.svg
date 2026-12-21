@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1131" width="800" height="1131">
+  <defs>
+    <radialGradient id="sunTop" cx="50%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="40%" stop-color="#fde68a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fffdf5" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ray">
+      <path d="M0,-38 L6,-195 L0,-210 L-6,-195 Z" fill="#f59e0b" fill-opacity="0.14"/>
+    </g>
+  </defs>
+  <rect width="800" height="1131" fill="#fffcf5"/>
+  <rect width="800" height="1131" fill="url(#sunTop)"/>
+  <!-- Radiant sunrise rays -->
+  <g transform="translate(400, 175)">
+    <use href="#ray" transform="rotate(-75)"/>
+    <use href="#ray" transform="rotate(-60)"/>
+    <use href="#ray" transform="rotate(-45)"/>
+    <use href="#ray" transform="rotate(-30)"/>
+    <use href="#ray" transform="rotate(-15)"/>
+    <use href="#ray" transform="rotate(0)"/>
+    <use href="#ray" transform="rotate(15)"/>
+    <use href="#ray" transform="rotate(30)"/>
+    <use href="#ray" transform="rotate(45)"/>
+    <use href="#ray" transform="rotate(60)"/>
+    <use href="#ray" transform="rotate(75)"/>
+    <circle r="56" fill="#fbbf24" fill-opacity="0.2" stroke="#d97706" stroke-opacity="0.3" stroke-width="1.2"/>
+    <circle r="40" fill="#fde68a" fill-opacity="0.32" stroke="#b45309" stroke-opacity="0.26" stroke-width="1"/>
+  </g>
+  <!-- Ornamental saffron border -->
+  <rect x="28" y="28" width="744" height="1075" fill="none" stroke="#d97706" stroke-opacity="0.34" stroke-width="2.5"/>
+  <rect x="40" y="40" width="720" height="1051" fill="none" stroke="#b45309" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Temple pillar silhouettes left & right -->
+  <g stroke="#c2410c" stroke-opacity="0.16" fill="#fed7aa" fill-opacity="0.12">
+    <rect x="48" y="180" width="16" height="880" rx="2"/>
+    <rect x="736" y="180" width="16" height="880" rx="2"/>
+    <path d="M40,180 L72,180 L64,155 L48,155 Z"/>
+    <path d="M728,180 L760,180 L752,155 L736,155 Z"/>
+  </g>
+  <!-- Bottom gentle scalloped horizon -->
+  <path d="M0,1045 Q200,985 400,1045 T800,1045 L800,1131 L0,1131 Z" fill="#fed7aa" fill-opacity="0.18"/>
+</svg>

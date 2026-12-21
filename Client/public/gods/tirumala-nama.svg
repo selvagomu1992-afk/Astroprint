@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1131" width="800" height="1131">
+  <defs>
+    <radialGradient id="balajiAura" cx="50%" cy="16%" r="58%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#fef3c7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#fffdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1131" fill="#fffdf8"/>
+  <rect width="800" height="1131" fill="url(#balajiAura)"/>
+  <!-- Traditional Tirumala gold outer arch -->
+  <rect x="26" y="26" width="748" height="1079" rx="4" fill="none" stroke="#92400e" stroke-opacity="0.34" stroke-width="2.4"/>
+  <rect x="38" y="38" width="724" height="1055" rx="2" fill="none" stroke="#b45309" stroke-opacity="0.24" stroke-width="1"/>
+  <!-- Sacred Namam motif centered softly at top -->
+  <g transform="translate(400, 118)">
+    <!-- Left & Right Sankha/Chakra rays -->
+    <circle cx="-118" cy="18" r="24" fill="none" stroke="#b45309" stroke-opacity="0.26" stroke-width="1.3"/>
+    <circle cx="-118" cy="18" r="8" fill="#d97706" fill-opacity="0.2"/>
+    <circle cx="118" cy="18" r="24" fill="none" stroke="#b45309" stroke-opacity="0.26" stroke-width="1.3"/>
+    <path d="M118,0 C130,10 130,28 118,36 C106,28 106,10 118,0 Z" fill="#d97706" fill-opacity="0.16"/>
+    <!-- Stylized subtle white/gold U-shape Namam -->
+    <path d="M-38,-24 L-22,28 C-14,44 14,44 22,28 L38,-24 L20,-24 L10,16 C6,24 -6,24 -10,16 L-20,-24 Z" fill="#d97706" fill-opacity="0.16" stroke="#92400e" stroke-opacity="0.32" stroke-width="1.2"/>
+    <path d="M-5,-26 L5,-26 L4,22 L-4,22 Z" fill="#b91c1c" fill-opacity="0.28"/>
+  </g>
+  <!-- Corner temple kalasam hints -->
+  <g stroke="#b45309" stroke-opacity="0.28" fill="#fbbf24" fill-opacity="0.12" stroke-width="1">
+    <path d="M56,1078 L72,1078 L68,1045 L64,1035 L60,1045 Z"/>
+    <path d="M728,1078 L744,1078 L740,1045 L736,1035 L732,1045 Z"/>
+  </g>
+  <!-- Bottom lotus divider -->
+  <path d="M160,1060 Q400,1010 640,1060" fill="none" stroke="#b45309" stroke-opacity="0.22" stroke-width="1.2"/>
+</svg>
