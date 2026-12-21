@@ -1,5 +1,5 @@
 const ADMIN_TOKEN_KEY = 'astroprint_admin_token';
-const API_BASE = import.meta.env.VITE_API_BASE || '';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://astroprint-server.onrender.com';
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
