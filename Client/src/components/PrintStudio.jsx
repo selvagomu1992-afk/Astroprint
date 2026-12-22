@@ -286,13 +286,8 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
   };
 
   const initiatePaidDownload = async (type) => {
-    // If backend isn't reachable, still allow local preview printing while alerting clearly
     if (!billingConfig.loaded) {
-      if (type === 'pdf') {
-        window.print();
-      } else {
-        await executePngDownload();
-      }
+      showToast('Could not load payment settings. Please try again.');
       return;
     }
 

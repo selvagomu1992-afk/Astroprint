@@ -31,8 +31,14 @@ export function readStore() {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw);
     const defaults = getDefaultStore();
+    const settings = { ...defaults.settings, ...(parsed.settings || {}) };
+    if (parsed.settings?.pdfDownloadAmount === undefined) {
+      settings.pdfDownloadAmount = Number(
+        parsed.settings?.downloadAmount ?? defaults.settings.pdfDownloadAmount,
+      );
+    }
     return {
-      settings: { ...defaults.settings, ...(parsed.settings || {}) },
+      settings,
       orders: Array.isArray(parsed.orders) ? parsed.orders : [],
       downloads: Array.isArray(parsed.downloads) ? parsed.downloads : [],
     };
