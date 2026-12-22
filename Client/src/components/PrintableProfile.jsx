@@ -58,13 +58,13 @@ function InfoRow({ label, value, accent, rtl = false }) {
   return (
     <div
       dir={rtl ? 'rtl' : 'ltr'}
-      className="flex items-baseline gap-1.5 py-[2.5px] border-b border-stone-200/60 last:border-b-0"
+      className="grid grid-cols-[minmax(0,40%)_auto_minmax(0,1fr)] items-baseline gap-x-1.5 gap-y-1 py-1 border-b border-stone-200/60 last:border-b-0"
     >
-      <span className="text-[9.5px] font-semibold text-stone-500 w-[40%] shrink-0 leading-snug">
+      <span className="min-w-0 text-start text-[9.5px] font-semibold text-stone-500 leading-snug">
         {label}
       </span>
       <span className="text-[9.5px] font-semibold" style={{ color: accent }}>:</span>
-      <span className="text-[10px] font-medium text-stone-900 flex-1 leading-snug break-words">
+      <span className="min-w-0 text-start text-[10px] font-medium text-stone-900 leading-snug break-words">
         {value}
       </span>
     </div>
@@ -82,7 +82,7 @@ function SectionCard({ title, accent, children, className = '', isMinimal = fals
         borderColor: isMinimal ? accent : `${accent}33`,
       }}
     >
-      <div className="flex items-center gap-2 mb-1">
+      <div className="flex items-center gap-2 mb-1.5">
         <span
           className="text-[9.5px] font-bold uppercase tracking-[0.08em] whitespace-nowrap"
           style={{ color: accent }}
@@ -456,7 +456,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
           <div className="flex-1 overflow-hidden">
             <div
               ref={innerRef}
-              className="space-y-2.5 origin-top-left"
+              className="space-y-3 origin-top-left"
               style={
                 fitScale < 1
                   ? {
@@ -468,7 +468,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
             >
               {s.personal && (
                 <SectionCard title={labels.personalDetails} accent={accent} rtl={rtl}>
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.dob} value={dobDisplay} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.tob} value={profile.tob} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.pob} value={profile.pob} accent={accent} rtl={rtl} />
@@ -483,7 +483,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
 
               {s.astro && (
                 <SectionCard title={labels.astroDetails} accent={accent} rtl={rtl}>
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.community} value={profile.community} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.kuladeivam} value={profile.kuladeivam} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.ganam} value={profile.ganam} accent={accent} rtl={rtl} />
@@ -510,7 +510,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
                 <SectionCard title={labels.careerDetails} accent={accent} rtl={rtl}>
                   <InfoRow label={labels.education} value={profile.education} accent={accent} rtl={rtl} />
                   <InfoRow label={labels.occupation} value={profile.occupation} accent={accent} rtl={rtl} />
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.income} value={profile.income} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.workLocation} value={profile.workLocation} accent={accent} rtl={rtl} />
                   </div>
@@ -519,7 +519,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
 
               {s.family && (
                 <SectionCard title={labels.familyDetails} accent={accent} rtl={rtl}>
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.fatherName} value={profile.fatherName} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.fatherOcc} value={profile.fatherOcc} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.motherName} value={profile.motherName} accent={accent} rtl={rtl} />
@@ -685,7 +685,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
             )}
 
             {/* === BODY === */}
-            <div className="grid grid-cols-12 gap-2.5">
+            <div className="grid grid-cols-12 gap-3">
               {s.personal && (
                 <SectionCard
                   title={labels.personalDetails}
@@ -700,7 +700,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
                         : 'col-span-12'
                   }
                 >
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.dob} value={dobDisplay} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.tob} value={profile.tob} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.pob} value={profile.pob} accent={accent} rtl={rtl} />
@@ -727,7 +727,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
                   rtl={rtl}
                   className={isLandscape ? 'col-span-6' : 'col-span-12'}
                 >
-                  <div className="grid grid-cols-2 gap-x-4">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                     <InfoRow label={labels.rasi} value={profile.rasi} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.nakshatra} value={profile.nakshatra ? `${profile.nakshatra} (${profile.padam})` : ''} accent={accent} rtl={rtl} />
                     <InfoRow label={labels.lagnam} value={profile.lagnam} accent={accent} rtl={rtl} />
@@ -773,7 +773,7 @@ const PrintableProfile = React.forwardRef(function PrintableProfile({ profile, d
 
             {/* Career & Family Grid */}
             {(s.career || s.family) && (
-              <div className={`grid gap-2.5 ${s.career && s.family ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              <div className={`grid gap-3 ${s.career && s.family ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {s.career && (
                   <SectionCard title={labels.careerDetails} accent={accent} isMinimal={isMinimal} rtl={rtl}>
                     <InfoRow label={labels.education} value={profile.education} accent={accent} rtl={rtl} />
