@@ -116,8 +116,9 @@ app.get('/api/public/config', (_req, res) => {
   const store = readStore();
   res.json({
     downloadAmount: Number(store.settings.downloadAmount || 0),
+    pdfDownloadAmount: Number(store.settings.pdfDownloadAmount ?? store.settings.downloadAmount ?? 0),
     currency: 'INR',
-    requirePayment: Boolean(store.settings.requirePayment && Number(store.settings.downloadAmount) > 0),
+    requirePayment: Boolean(store.settings.requirePayment),
     businessName: store.settings.businessName || 'AstroPrint Studio',
     cashfreeConfigured: Boolean(CASHFREE_APP_ID && CASHFREE_SECRET_KEY),
     cashfreeMode: CASHFREE_MODE,
@@ -137,7 +138,11 @@ app.post('/api/payments/create-order', async (req, res) => {
     returnUrl = '',
   } = req.body || {};
 
-  const amount = Number(store.settings.downloadAmount || 0);
+  const configuredAmount =
+    downloadType === 'pdf'
+      ? store.settings.pdfDownloadAmount ?? store.settings.downloadAmount
+      : store.settings.downloadAmount;
+  const amount = Number(configuredAmount || 0);
   const needsPayment = Boolean(store.settings.requirePayment && amount > 0);
   const cleanPhone = cleanCustomerPhone(customerPhone);
 
@@ -372,7 +377,7 @@ app.get('/api/admin/overview', requireAdmin, (_req, res) => {
 
 app.put('/api/admin/settings', requireAdmin, (req, res) => {
   const store = readStore();
-  const { downloadAmount, requirePayment, businessName } = req.body || {};
+  const { downloadAmount, pdfDownloadAmount, requirePayment, businessName } = req.body || {};
 
   if (downloadAmount !== undefined) {
     const parsedAmt = Number(downloadAmount);
@@ -380,6 +385,14 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
       return res.status(400).json({ error: 'Download amount must be between ₹0 and ₹100,000.' });
     }
     store.settings.downloadAmount = Number(parsedAmt.toFixed(2));
+  }
+
+  if (pdfDownloadAmount !== undefined) {
+    const parsedAmt = Number(pdfDownloadAmount);
+    if (!Number.isFinite(parsedAmt) || parsedAmt < 0 || parsedAmt > 100000) {
+      return res.status(400).json({ error: 'PDF download amount must be between ₹0 and ₹100,000.' });
+    }
+    store.settings.pdfDownloadAmount = Number(parsedAmt.toFixed(2));
   }
 
   if (requirePayment !== undefined) {

@@ -56,6 +56,7 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
   const [saveNotice, setSaveNotice] = useState('');
   const [billingConfig, setBillingConfig] = useState({
     downloadAmount: 49,
+    pdfDownloadAmount: 49,
     requirePayment: false,
     businessName: 'AstroPrint Studio',
     cashfreeMode: 'production',
@@ -105,6 +106,7 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
         if (!active) return;
         setBillingConfig({
           downloadAmount: Number(cfg.downloadAmount || 0),
+          pdfDownloadAmount: Number(cfg.pdfDownloadAmount ?? cfg.downloadAmount ?? 0),
           requirePayment: Boolean(cfg.requirePayment),
           businessName: cfg.businessName || 'AstroPrint Studio',
           cashfreeMode: cfg.cashfreeMode || 'production',
@@ -349,7 +351,10 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
     }
   };
 
-  const showPriceBadge = billingConfig.loaded && billingConfig.requirePayment && billingConfig.downloadAmount > 0;
+  const showPriceBadge = (type) => {
+    const amount = type === 'pdf' ? billingConfig.pdfDownloadAmount : billingConfig.downloadAmount;
+    return billingConfig.loaded && billingConfig.requirePayment && amount > 0;
+  };
 
   const handleQuickLanguage = (code) => {
     const meta = getLanguageMeta(code);
@@ -514,7 +519,7 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
                 ? 'Paying...'
                 : exporting
                   ? 'Saving...'
-                  : showPriceBadge
+                  : showPriceBadge('png')
                     ? `PNG (₹${billingConfig.downloadAmount})`
                     : 'PNG'}
             </span>
@@ -535,8 +540,8 @@ export default function PrintStudio({ phone, onLogout, onOpenAdmin }) {
             <span>
               {payingType === 'pdf'
                 ? 'Paying...'
-                : showPriceBadge
-                  ? `Fit A4 PDF (₹${billingConfig.downloadAmount})`
+                : showPriceBadge('pdf')
+                  ? `Fit A4 PDF (₹${billingConfig.pdfDownloadAmount})`
                   : 'Fit A4 PDF'}
             </span>
           </button>

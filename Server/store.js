@@ -10,6 +10,9 @@ function getDefaultStore() {
   return {
     settings: {
       downloadAmount: Number(process.env.DEFAULT_DOWNLOAD_AMOUNT ?? 49),
+      pdfDownloadAmount: Number(
+        process.env.DEFAULT_PDF_DOWNLOAD_AMOUNT ?? process.env.DEFAULT_DOWNLOAD_AMOUNT ?? 49,
+      ),
       requirePayment: String(process.env.DEFAULT_REQUIRE_PAYMENT ?? 'true').toLowerCase() !== 'false',
       businessName: process.env.BUSINESS_NAME || 'AstroPrint Studio',
     },

@@ -45,6 +45,7 @@ export default function AdminPage({ onBack }) {
 
   // Editable billing settings
   const [formAmount, setFormAmount] = useState('49');
+  const [formPdfAmount, setFormPdfAmount] = useState('49');
   const [formRequirePayment, setFormRequirePayment] = useState(true);
   const [formBusinessName, setFormBusinessName] = useState('AstroPrint Studio');
   const [savingSettings, setSavingSettings] = useState(false);
@@ -61,6 +62,7 @@ export default function AdminPage({ onBack }) {
       const data = await fetchAdminOverview();
       setOverview(data);
       setFormAmount(String(data.settings?.downloadAmount ?? 49));
+      setFormPdfAmount(String(data.settings?.pdfDownloadAmount ?? data.settings?.downloadAmount ?? 49));
       setFormRequirePayment(Boolean(data.settings?.requirePayment));
       setFormBusinessName(data.settings?.businessName || 'AstroPrint Studio');
     } catch (err) {
@@ -83,6 +85,7 @@ export default function AdminPage({ onBack }) {
         if (!active) return;
         setOverview(data);
         setFormAmount(String(data.settings?.downloadAmount ?? 49));
+        setFormPdfAmount(String(data.settings?.pdfDownloadAmount ?? data.settings?.downloadAmount ?? 49));
         setFormRequirePayment(Boolean(data.settings?.requirePayment));
         setFormBusinessName(data.settings?.businessName || 'AstroPrint Studio');
         setError('');
@@ -128,6 +131,7 @@ export default function AdminPage({ onBack }) {
     try {
       const res = await updateAdminSettings({
         downloadAmount: Number(formAmount),
+        pdfDownloadAmount: Number(formPdfAmount),
         requirePayment: formRequirePayment,
         businessName: formBusinessName,
       });
@@ -359,10 +363,10 @@ export default function AdminPage({ onBack }) {
             </span>
           </div>
           <div className="text-xs font-semibold text-stone-700">
-            Current Download Bill:{' '}
+            Download Fees:{' '}
             <span className="text-amber-800 font-extrabold">
-              {overview?.settings?.requirePayment && Number(overview?.settings?.downloadAmount) > 0
-                ? `₹${Number(overview.settings.downloadAmount).toFixed(2)}`
+              {overview?.settings?.requirePayment
+                ? `PDF ${Number(overview?.settings?.pdfDownloadAmount ?? overview?.settings?.downloadAmount ?? 0) > 0 ? `₹${Number(overview.settings.pdfDownloadAmount ?? overview.settings.downloadAmount).toFixed(2)}` : 'Free'} • PNG ${Number(overview?.settings?.downloadAmount) > 0 ? `₹${Number(overview.settings.downloadAmount).toFixed(2)}` : 'Free'}`
                 : 'FREE (Payment Off)'}
             </span>
           </div>
@@ -633,7 +637,7 @@ export default function AdminPage({ onBack }) {
             <div>
               <h2 className="text-base font-bold text-stone-900">Cashfree Billing Settings</h2>
               <p className="text-xs text-stone-500 mt-0.5">
-                Configure how much users pay before downloading an Astro Profile PDF or PNG.
+                Configure separate Cashfree fees for Astro Profile PDF and PNG downloads.
               </p>
             </div>
 
@@ -652,7 +656,7 @@ export default function AdminPage({ onBack }) {
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                Amount Per Download Bill (INR ₹)
+                PNG Download Amount (INR ₹)
               </label>
               <div className="relative">
                 <IndianRupee className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -660,7 +664,7 @@ export default function AdminPage({ onBack }) {
                   type="number"
                   min="0"
                   max="100000"
-                  step="1"
+                  step="0.01"
                   required
                   value={formAmount}
                   onChange={(e) => setFormAmount(e.target.value)}
@@ -673,6 +677,37 @@ export default function AdminPage({ onBack }) {
                     key={preset}
                     type="button"
                     onClick={() => setFormAmount(String(preset))}
+                    className="px-3 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-900 border border-stone-200 cursor-pointer"
+                  >
+                    {preset === 0 ? 'Free (₹0)' : `₹${preset}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                PDF Download Amount (INR ₹)
+              </label>
+              <div className="relative">
+                <IndianRupee className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="number"
+                  min="0"
+                  max="100000"
+                  step="0.01"
+                  required
+                  value={formPdfAmount}
+                  onChange={(e) => setFormPdfAmount(e.target.value)}
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-base font-bold text-stone-900 focus:outline-none focus:border-amber-600"
+                />
+              </div>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {[0, 19, 29, 49, 99, 149].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setFormPdfAmount(String(preset))}
                     className="px-3 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-900 border border-stone-200 cursor-pointer"
                   >
                     {preset === 0 ? 'Free (₹0)' : `₹${preset}`}
